@@ -1,0 +1,80 @@
+{
+  "info": {
+    "_postman_id": "b0ff8190-5233-4725-9327-4b4accf4027d",
+    "name": "scripts-only-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "32915609"
+  },
+  "item": [
+    {
+      "name": "Script Executor",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Simulate logic\r",
+              "const random = Math.floor(Math.random() * 10000);\r",
+              "\r",
+              "// Example script logic\r",
+              "pm.environment.set(\"generated_id\", random);\r",
+              "pm.environment.set(\"pre_script_status\", \"executed\");\r",
+              "pm.environment.set(\"pre_time\", Date.now());\r",
+              "\r",
+              "// Logging\r",
+              "console.log(\"Pre-request script executed\");\r",
+              "console.log(\"Generated ID:\", random);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Mark post script execution\r",
+              "pm.environment.set(\"post_script_status\", \"executed\");\r",
+              "pm.environment.set(\"post_time\", Date.now());\r",
+              "\r",
+              "// Assertions (this is what will appear in report)\r",
+              "pm.test(\"Pre-request script executed\", function () {\r",
+              "    pm.expect(pm.environment.get(\"pre_script_status\")).to.eql(\"executed\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Post-request script executed\", function () {\r",
+              "    pm.expect(pm.environment.get(\"post_script_status\")).to.eql(\"executed\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Generated ID exists\", function () {\r",
+              "    pm.expect(pm.environment.get(\"generated_id\")).to.not.be.undefined;\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://postman-echo.com/get",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "request": "Script Executor",
+    "assertions": [
+      {
+        "name": "Pre-request script executed",
+        "status": "PASS"
+      },
+      {
+        "name": "Post-request script executed",
+        "status": "PASS"
+      },
+      {
+        "name": "Generated ID exists",
+        "status": "PASS"
+      }
+    ]
+  }
+]
